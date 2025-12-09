@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "MoneyMate.Web\\MoneyMate.Web.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "MoneyMate.API\\MoneyMate.API.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

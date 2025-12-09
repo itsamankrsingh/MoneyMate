@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="MoneyMate.API/MoneyMate.API.csproj" />
+  <Project Path="MoneyMate.Data/MoneyMate.Data.csproj" />
+  <Project Path="MoneyMate.Domain/MoneyMate.Domain.csproj" />
+  <Project Path="MoneyMate.Web/MoneyMate.Web.csproj" />
+</Solution>

@@ -1,0 +1,6 @@
+@MoneyMate.API_HostAddress = http://localhost:5129
+
+GET {{MoneyMate.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
