@@ -13,7 +13,11 @@ namespace MoneyMate.Domain.Entities
         public Guid Id { get; set; }
 
         // Short description, e.g. "Zomato Order", "Office Salary"
-        public string Title { get; set; } = null!;
+        public string Title
+        { 
+            get; 
+            set; 
+        } = null!;
 
         // Amount of money for this transaction
         public decimal Amount { get; set; }

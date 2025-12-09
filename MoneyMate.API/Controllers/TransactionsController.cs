@@ -31,7 +31,7 @@ namespace MoneyMate.API.Controllers
             // If month is provided, filter by that month
             if (!string.IsNullOrWhiteSpace(month) && DateTime.TryParse(month + "-01", out var monthDate))
             {
-                var start = new DateTime(monthDate.Year, monthDate.Month, 1);
+                var start = new DateTime(monthDate.Year, monthDate.Month, 1, 0, 0, 0, DateTimeKind.Utc);
                 var end = start.AddMonths(1);
 
                 query = query.Where(t => t.Date >= start && t.Date < end);
@@ -66,7 +66,7 @@ namespace MoneyMate.API.Controllers
                 Id = Guid.NewGuid(),
                 Title = request.Title,
                 Amount = request.Amount,
-                Date = request.Date,
+                Date = DateTime.UtcNow,
                 Type = request.Type,
                 CategoryId = request.CategoryId,
                 Notes = request.Notes,

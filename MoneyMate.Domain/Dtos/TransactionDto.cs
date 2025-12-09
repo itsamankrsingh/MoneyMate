@@ -9,7 +9,11 @@ namespace MoneyMate.Domain.Dtos
 {
     public class TransactionDto
     {
-        public Guid Id { get; set; }
+        public Guid Id 
+        { 
+            get; 
+            set;
+        }
         public string Title { get; set; } = string.Empty;
         public decimal Amount { get; set; }
         public DateTime Date { get; set; }

@@ -11,7 +11,11 @@ namespace MoneyMate.Domain.Entities
     public class Category
     {
         // Primary Key
-        public int Id { get; set; }
+        public int Id
+        {
+            get; 
+            set; 
+        }
 
         // Category name, e.g. "Food", "Rent"
         public string Name { get; set; } = null!;
