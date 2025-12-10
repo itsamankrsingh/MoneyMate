@@ -1,0 +1,127 @@
+﻿
+@using System.Text.Json
+@using System.Linq
+@model MoneyMate.Web.Models.DashboardViewModel
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h1>Monthly Dashboard</h1>
+
+<form method="get" asp-controller="Dashboard" asp-action="Index" class="mb-3">
+    <label for="month">Select Month:</label>
+    <input type="month" id="month" name="month" value="@Model.SelectedMonth" />
+    <button type="submit">Apply</button>
+</form>
+
+<hr />
+
+<div style="display:flex; gap:20px; margin-bottom:20px;">
+    <div>
+        <h3>Income</h3>
+        <p>@Model.Summary.TotalIncome</p>
+    </div>
+    <div>
+        <h3>Expense</h3>
+        <p>@Model.Summary.TotalExpense</p>
+    </div>
+    <div>
+        <h3>Net</h3>
+        <p>@Model.Summary.Net</p>
+    </div>
+</div>
+
+<!-- Charts -->
+<div style="display:grid; grid-template-columns: 1fr 1fr; gap:30px;">
+    <div>
+        <h3>Income vs Expense</h3>
+        <canvas id="incomeExpenseChart"></canvas>
+    </div>
+
+    <div>
+        <h3>Category Split (Expenses)</h3>
+        <canvas id="categoryChart"></canvas>
+    </div>
+
+    <div style="grid-column: 1 / span 2;">
+        <h3>Daily Expenses</h3>
+        <canvas id="dailyChart"></canvas>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // ----- Prepare data from Model -----
+
+    // Income vs Expense
+    const income = @Model.Summary.TotalIncome;
+    const expense = @Model.Summary.TotalExpense;
+
+    // Daily expenses: labels (dates) & data (totals)
+    const dailyLabels = @Html.Raw(JsonSerializer.Serialize(
+                Model.DailyExpenses.Select(d => d.Date.ToString("dd MMM"))
+        ));
+    const dailyData = @Html.Raw(JsonSerializer.Serialize(
+                Model.DailyExpenses.Select(d => d.Total)
+        ));
+
+    // Category split: labels (category names) & data (totals)
+    const categoryLabels = @Html.Raw(JsonSerializer.Serialize(
+                Model.CategorySplit.Select(c => c.Category)
+        ));
+    const categoryData = @Html.Raw(JsonSerializer.Serialize(
+                Model.CategorySplit.Select(c => c.Total)
+        ));
+
+    // ----- 1) Income vs Expense (Bar Chart) -----
+    const ctxIncomeExpense = document.getElementById('incomeExpenseChart');
+    new Chart(ctxIncomeExpense, {
+        type: 'bar',
+        data: {
+            labels: ['Income', 'Expense'],
+            datasets: [{
+                label: 'Amount',
+                data: [income, expense]
+            }]
+        },
+        options: {
+            responsive: true
+        }
+    });
+
+    // ----- 2) Category Split (Pie Chart) -----
+    const ctxCategory = document.getElementById('categoryChart');
+    new Chart(ctxCategory, {
+        type: 'pie',
+        data: {
+            labels: categoryLabels,
+            datasets: [{
+                label: 'Expense by Category',
+                data: categoryData
+            }]
+        },
+        options: {
+            responsive: true
+        }
+    });
+
+    // ----- 3) Daily Expenses (Line Chart) -----
+    const ctxDaily = document.getElementById('dailyChart');
+    new Chart(ctxDaily, {
+        type: 'line',
+        data: {
+            labels: dailyLabels,
+            datasets: [{
+                label: 'Daily Expense',
+                data: dailyData,
+                tension: 0.2
+            }]
+        },
+        options: {
+            responsive: true
+        }
+    });
+</script>
